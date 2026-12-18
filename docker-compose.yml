@@ -1,0 +1,31 @@
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      # Bind to localhost only. To expose on LAN, change 127.0.0.1 to 0.0.0.0
+      # and set KLINE_API_KEY / KLINE_CORS_ORIGINS before sharing the service.
+      - "127.0.0.1:${API_BIND_PORT:-8899}:8899"
+    volumes:
+      # Host ./data is bind-mounted over /data. The image runs as uid 10001 (kline).
+      # On Docker Desktop for Windows this usually works; on Linux hosts you may need
+      # chown -R 10001:10001 ./data if writes fail with permission errors.
+      - ./data:/data
+    environment:
+      - KLINE_API_KEY=${KLINE_API_KEY:-}
+      - KLINE_CORS_ORIGINS=${KLINE_CORS_ORIGINS:-}
+      - KLINE_DATA_DIR=/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8899/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      # Same localhost-only default; flip to 0.0.0.0 for intentional LAN access.
+      - "127.0.0.1:${WEB_BIND_PORT:-3333}:80"
+    depends_on:
+      api:
+        condition: service_healthy

@@ -1,0 +1,14 @@
+# Keep build context small and avoid leaking host-only artifacts into images.
+node_modules
+frontend/node_modules
+.venv*
+.venv311
+data
+.git
+frontend/dist
+.pytest_cache
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+*.log
+.env
