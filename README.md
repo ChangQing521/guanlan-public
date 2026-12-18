@@ -13,11 +13,16 @@
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/lobby.png" alt="训练大厅，选择训练品种" width="49%">
-  <img src="docs/screenshots/workbench.png" alt="训练工作台，逐根回放并模拟下单" width="49%">
-  <img src="docs/screenshots/market.png" alt="行情数据管理，导入和检查历史数据" width="49%">
-  <img src="docs/screenshots/review.png" alt="训练数据中心，回看净值曲线与交易明细" width="49%">
+  <a href="docs/screenshots/workbench.png"><img src="docs/screenshots/workbench.png" alt="训练工作台，逐根回放 K 线并进行模拟下单" width="100%"></a>
 </p>
+
+<p align="center">
+  <a href="docs/screenshots/lobby.png"><img src="docs/screenshots/lobby.png" alt="训练大厅，选择品种和训练起点" width="32%"></a>
+  <a href="docs/screenshots/market.png"><img src="docs/screenshots/market.png" alt="行情数据管理，导入历史行情并检查数据缺口" width="32%"></a>
+  <a href="docs/screenshots/review.png"><img src="docs/screenshots/review.png" alt="训练数据中心，查看净值曲线和交易明细" width="32%"></a>
+</p>
+
+<p align="center"><em>工作台按进度展示行情。下方依次是训练大厅、行情数据管理和训练复盘。</em></p>
 
 ## 一局训练怎么进行
 
@@ -30,9 +35,11 @@
 
 ## 用 Docker Compose 启动
 
-安装带 Compose 插件的 Docker，在仓库根目录执行以下命令。
+安装带 Compose 插件的 Docker，然后克隆仓库并启动服务。
 
 ```bash
+git clone https://github.com/ChangQing521/guanlan.git
+cd guanlan
 docker compose up -d --build
 docker compose ps
 ```
